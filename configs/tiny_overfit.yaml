@@ -1,0 +1,23 @@
+seed: 42
+device: cuda
+
+data:
+  num_facts: 256
+  train_frac: 0.9
+  max_seq_len: 64
+  batch_size: 32
+
+model:
+  vocab_size: null
+  d_model: 256
+  n_layers: 4
+  n_heads: 4
+  mlp_ratio: 4.0
+  dropout: 0.0
+
+train:
+  steps: 500
+  lr: 0.0005
+  weight_decay: 0.01
+  eval_every: 50
+  ckpt_path: experiments/tiny_overfit.pt
