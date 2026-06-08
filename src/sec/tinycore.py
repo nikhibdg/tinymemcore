@@ -116,19 +116,21 @@ class TinyCoreLM(nn.Module):
             loss = F.cross_entropy(
                 logits.view(-1, logits.size(-1)),
                 labels.view(-1),
-                ignore_index=0,
+                ignore_index=-100,
             )
 
         return {"loss": loss, "logits": logits}
 
     @torch.no_grad()
-    def generate(self, input_ids: torch.Tensor, max_new_tokens: int = 32):
+    def generate(self, input_ids: torch.Tensor, max_new_tokens: int = 32, eos_id: int | None = None):
         self.eval()
         for _ in range(max_new_tokens):
             idx_cond = input_ids[:, -self.cfg.max_seq_len:]
             logits = self(idx_cond)["logits"]
             next_id = torch.argmax(logits[:, -1, :], dim=-1, keepdim=True)
             input_ids = torch.cat([input_ids, next_id], dim=1)
+            if eos_id is not None and torch.all(next_id == eos_id):
+                break
         return input_ids
 
 
