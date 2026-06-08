@@ -6,5 +6,6 @@ from .synthetic_facts import (
     build_fact_records,
     ensure_fact_splits,
     load_fact_splits,
+    split_fact_records,
 )
 from .eval import fact_recall_accuracy, generate_answer, normalize_answer

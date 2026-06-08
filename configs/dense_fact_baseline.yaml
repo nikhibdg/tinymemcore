@@ -1,0 +1,32 @@
+seed: 42
+device: cuda
+
+data:
+  num_facts: 2000
+  train_frac: 0.7
+  val_frac: 0.1
+  memory_write_frac: 0.1
+  memory_eval_frac: 0.1
+  max_seq_len: 64
+  batch_size: 64
+  save_dir: data/synthetic_facts/dense_fact_baseline
+  regenerate: false
+
+model:
+  vocab_size: null
+  d_model: 256
+  n_layers: 4
+  n_heads: 4
+  mlp_ratio: 4.0
+  dropout: 0.0
+
+train:
+  steps: 2000
+  lr: 0.0005
+  weight_decay: 0.01
+  eval_every: 100
+  ckpt_path: experiments/dense_fact_baseline.pt
+
+eval:
+  max_new_tokens: 16
+  exact_match_normalize: true
